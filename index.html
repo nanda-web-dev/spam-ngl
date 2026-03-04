@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGL SPAM FULL</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* RESET TOTAL - PASTIKAN TIDAK ADA CELAH */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* VIDEO BACKGROUND - FIXED DAN FULL COVERAGE SEMPURNA */
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -2;
+            pointer-events: none;
+            display: block;
+            /* Pastikan tidak ada batas transparan */
+            background: black; /* fallback jika video gagal load */
+        }
+
+        /* OVERLAY TIPIS - JUGA FIXED DAN FULL */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: -1;
+            display: block;
+        }
+
+        /* KONTEN WRAPPER - BISA DI-SCROLL */
+        .content-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+            /* Pastikan konten bisa di-scroll melebihi viewport */
+            min-height: 100vh;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 700px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 48px;
+            padding: 45px 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            color: white;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        /* TEKS DUMMY UNTUK SCROLL */
+        .dummy-text {
+            margin-top: 40px;
+            padding: 20px;
+            color: white;
+            background: rgba(0,0,0,0.2);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            text-align: center;
+            border: 1px dashed rgba(255,255,255,0.2);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-shadow: 0 2px 8px black;
+        }
+
+        h1 i {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 2rem;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 35px;
+            padding: 12px 24px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 60px;
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .field {
+            margin-bottom: 28px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            color: #eee;
+            text-shadow: 0 1px 3px black;
+        }
+
+        .field label i {
+            margin-right: 8px;
+            color: #ffb347;
+        }
+
+        .field input, 
+        .field textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            color: white;
+            outline: none;
+            transition: 0.2s;
+            backdrop-filter: none;
+        }
+
+        .field textarea {
+            border-radius: 36px;
+            min-height: 120px;
+        }
+
+        .field input:focus, 
+        .field textarea:focus {
+            border-color: #ffaa33;
+            background: rgba(20, 20, 20, 0.8);
+            box-shadow: 0 0 0 3px rgba(255,170,100,0.5);
+        }
+
+        .row-duo {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .row-duo .field {
+            flex: 1 1 200px;
+        }
+
+        .jumlah-wrap {
+            position: relative;
+        }
+
+        .jumlah-wrap input {
+            padding-right: 75px;
+        }
+
+        .max-badge {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: #ffd966;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(255,215,0,0.4);
+            pointer-events: none;
+        }
+
+        .btn-aksi {
+            width: 100%;
+            background: linear-gradient(145deg, #f5b042, #e07c1f);
+            border: none;
+            padding: 20px;
+            border-radius: 60px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 20px 30px -5px #a05200, 0 4px 0 0 #6a3500 inset;
+            cursor: pointer;
+            transition: 0.1s;
+            margin-top: 30px;
+            text-shadow: 0 2px 5px black;
+        }
+
+        .btn-aksi:active {
+            transform: translateY(5px);
+            box-shadow: 0 12px 25px -5px #a05200, 0 2px 0 0 #4f2800 inset;
+        }
+
+        .response-area {
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 40px;
+            padding: 22px 28px;
+            border-left: 6px solid #ffb347;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            color: white;
+        }
+
+        .response-area i {
+            font-size: 2.4rem;
+            color: #ffb347;
+            flex-shrink: 0;
+        }
+
+        .response-message {
+            line-height: 1.6;
+            font-weight: 300;
+            word-break: break-word;
+        }
+
+        .response-message strong {
+            color: #ffd966;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            color: #ddd;
+        }
+
+        ::placeholder {
+            color: #ccc;
+            opacity: 0.8;
+        }
+
+        /* Pastikan tidak ada elemen yang menyebabkan celah */
+        body::before,
+        body::after,
+        .content-wrapper::before,
+        .content-wrapper::after {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- VIDEO BACKGROUND - FIXED DAN FULL LAYAR 100% -->
+    <video id="bg-video" autoplay loop muted playsinline>
+        <source src="https://files.catbox.moe/zyrppl.mp4" type="video/mp4">
+        Browser tidak mendukung video.
+    </video>
+    
+    <!-- OVERLAY TIPIS FIXED - SAMA PERSIS UKURANNYA DENGAN VIDEO -->
+    <div class="overlay"></div>
+
+    <!-- WRAPPER KONTEN - BISA DI-SCROLL -->
+    <div class="content-wrapper">
+        <div class="card">
+            <h1>
+                <i class="fas fa-paper-plane"></i> 
+                𝙽𝙶𝙻 𝚂𝙿𝙰𝙼 <span style="font-weight:300;"></span>
+            </h1>
+            <div class="subhead">
+                <i class="fas fa-check-circle" style="margin-right: 8px; color: #ffb347;"></i> 
+𝐇𝐚𝐥𝐨 𝐤𝐚𝐤 𝐬𝐞𝐥𝐚𝐦𝐚𝐭 𝐝𝐚𝐭𝐚𝐧𝐠 𝐬𝐞𝐦𝐨𝐠𝐚 𝐛𝐞𝐭𝐚𝐡 𝐲𝐚 ^_^
+            </div>
+
+            <!-- FORM INPUT -->
+            <form id="spamForm">
+                <div class="field">
+                    <label><i class="fas fa-link"></i> Link target</label>
+                    <input type="text" id="linkField" placeholder="URL Target!" value="" required>
+                </div>
+
+                <div class="field">
+                    <label><i class="fas fa-comment-dots"></i> Pesan</label>
+                    <textarea id="messageField" placeholder="Tulis pesan di sini..." required></textarea>
+                </div>
+
+                <div class="row-duo">
+                    <div class="field jumlah-wrap">
+                        <label><i class="fas fa-hashtag"></i> Jumlah</label>
+                        <input type="number" id="jumlahField" min="1" max="1000" value="5" required>
+                        <span class="max-badge">max 1000</span>
+                    </div>
+                    <div class="field" style="visibility: hidden;"></div>
+                </div>
+
+                <button type="submit" class="btn-aksi">
+                    <i class="fas fa-bolt"></i> KIRIM <i class="fas fa-bolt"></i>
+                </button>
+            </form>
+
+            <!-- RESPON DARI API -->
+            <div class="response-area" id="responsePanel">
+                <i class="fas fa-cloud-upload-alt" id="iconResp"></i>
+                <div class="response-message" id="textResp">
+                    <strong>Ready.</strong> Isi data, klik kirim.
+                </div>
+            </div>
+
+            <footer>
+                <i class="fas fa-expand-alt"></i> 
+                Hanya seorang developer biasa jika request bisa ke nomer 6285645246689
+            </footer>
+        </div>
+
+        <!-- TEKS DUMMY UNTUK SCROLL - MEMASTIKAN ADA AREA SCROLL -->
+        <div class="dummy-text">
+            <i class="fas fa-arrow-down"></i>Thanks for Allah,And Chatgpt<i class="fas fa-arrow-down"></i>
+        </div>
+        </div>
+        <!-- Tambahan banyak konten agar scroll panjang -->
+    </div>
+
+    <script>
+        (function() {
+            const form = document.getElementById('spamForm');
+            const linkInp = document.getElementById('linkField');
+            const msgInp = document.getElementById('messageField');
+            const jmlInp = document.getElementById('jumlahField');
+            const iconResp = document.getElementById('iconResp');
+            const textResp = document.getElementById('textResp');
+
+            function setStatus(iconClass, html) {
+                iconResp.className = iconClass;
+                textResp.innerHTML = html;
+            }
+
+            // validasi jumlah
+            jmlInp.addEventListener('input', function() {
+                let v = parseInt(this.value, 10);
+                if (isNaN(v)) return;
+                if (v < 1) this.value = 1;
+                if (v > 1000) this.value = 1000;
+            });
+            jmlInp.addEventListener('change', function() {
+                let v = parseInt(this.value, 10);
+                if (isNaN(v) || v < 1) this.value = 1;
+                if (v > 1000) this.value = 1000;
+            });
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const link = linkInp.value.trim();
+                const pesan = msgInp.value.trim();
+                const jumlahStr = jmlInp.value.trim();
+
+                if (!link) return setStatus('fas fa-exclamation-circle', '<strong>⚠️ Link wajib diisi</strong>');
+                if (!pesan) return setStatus('fas fa-exclamation-circle', '<strong>⚠️ Pesan jangan kosong</strong>');
+
+                const jumlah = parseInt(jumlahStr, 10);
+                if (isNaN(jumlah) || jumlah < 1) return setStatus('fas fa-exclamation-circle', '<strong>⚠️ Jumlah minimal 1</strong>');
+                if (jumlah > 1000) return setStatus('fas fa-exclamation-circle', '<strong>⚠️ Maksimal 1000</strong>');
+
+                // Susun URL API
+                const baseUrl = 'https://api-faa.my.id/faa/ngl-spam';
+                const params = new URLSearchParams({ link, pesan, jumlah: jumlah.toString() });
+                const apiUrl = `${baseUrl}?${params.toString()}`;
+
+                setStatus('fas fa-spinner fa-pulse', `<strong>⏳ Mengirim ...</strong><br><span style="font-size:0.8rem;">${apiUrl}</span>`);
+
+                try {
+                    const res = await fetch(apiUrl, {
+                        method: 'GET',
+                        headers: { Accept: 'application/json' }
+                    });
+
+                    let data;
+                    const contentType = res.headers.get('content-type') || '';
+                    if (contentType.includes('application/json')) {
+                        data = await res.json();
+                    } else {
+                        const text = await res.text();
+                        data = { raw: text, status: res.status };
+                    }
+
+                    if (res.ok) {
+                        let pretty = JSON.stringify(data, null, 2);
+                        if (pretty.length > 350) pretty = pretty.slice(0, 350) + '… (trunc)';
+                        setStatus('fas fa-check-circle', 
+                            `<strong style="color:#a5ffb0;">✅ Sukses!</strong><pre style="background:rgba(0,0,0,0.5); padding:10px; border-radius:16px; margin-top:8px; font-size:0.8rem; white-space:pre-wrap;">${pretty}</pre>`);
+                    } else {
+                        let errMsg = `HTTP ${res.status}`;
+                        if (data) errMsg += ' ' + JSON.stringify(data);
+                        setStatus('fas fa-times-circle', `<strong>❌ Gagal</strong> — ${errMsg}`);
+                    }
+                } catch (err) {
+                    setStatus('fas fa-exclamation-triangle', `<strong>🔴 Network error</strong> — ${err.message}`);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
